@@ -1425,12 +1425,9 @@ function renderResults(key, result){
 }
 function renderStatChips(key, result){
   const rows = result.stats;
-  const makespan = Math.max(...result.timeline.map(s=>s.end));
-  const busy = result.timeline.filter(s=>s.pid!==null).reduce((s,seg)=>s+(seg.end-seg.start),0);
   document.getElementById(key+'-stats').innerHTML =
     '<div class="stat-chip"><div class="v">'+avg(rows,'wt').toFixed(2)+'</div><div class="l">Avg waiting time</div></div>' +
     '<div class="stat-chip"><div class="v">'+avg(rows,'tat').toFixed(2)+'</div><div class="l">Avg turnaround</div></div>' +
-    '<div class="stat-chip"><div class="v">'+(busy/makespan*100).toFixed(1)+'%</div><div class="l">CPU utilization</div></div>' +
     '<div class="stat-chip"><div class="v">'+switchCount(result.timeline)+'</div><div class="l">Context switches</div></div>';
 }
 function showInsight(key, text){
